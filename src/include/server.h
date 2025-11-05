@@ -315,7 +315,10 @@ void ExitGame() {
 void PrintMap() {
   for (int i = 0; i < rows; i++) {
     for (int j = 0; j < columns; j++) {
-      if (marked[i][j]) {
+      // When game is won, show all mines as @ regardless of marked status
+      if (game_state == 1 && mine_map[i][j]) {
+        std::cout << "@";
+      } else if (marked[i][j]) {
         if (mine_map[i][j]) {
           std::cout << "@";
         } else {
